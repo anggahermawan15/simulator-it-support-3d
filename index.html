@@ -32,8 +32,11 @@
       // bukan di dalam iframe pratinjau.
       if ("serviceWorker" in navigator && window.top === window.self) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js", { scope: "./" })
-            .catch(function () { /* panduan manual tetap tersedia di game */ });
+          // Ditunda agar pemuatan awal game tidak bersaing dengan cache.
+          setTimeout(function () {
+            navigator.serviceWorker.register("sw.js", { scope: "./" })
+              .catch(function () { /* panduan manual tetap tersedia di game */ });
+          }, 15000);
         });
       }
     </script>
@@ -45,7 +48,7 @@
         margin: 0;
         background: #0d1524;
         color: #f2f6fd;
-        font-family: "Sora", system-ui, sans-serif;
+        font-family: "Segoe UI", system-ui, sans-serif;
         overscroll-behavior: none;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         box-sizing: border-box;
