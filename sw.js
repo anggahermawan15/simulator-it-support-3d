@@ -7,7 +7,7 @@
 //   file berubah setiap isinya berubah.
 // Naikkan versi cache bila strategi ini berubah; cache lama dihapus saat
 // service worker baru aktif.
-const CACHE = "sim-it-support-v7";
+const CACHE = "sim-it-support-v10";
 const CORE = ["./", "./index.html", "./assets/game.js", "./assets/game.css", "./assets/manifest.webmanifest", "./assets/icon-192.png", "./assets/icon-512.png"];
 
 self.addEventListener("install", (event) => {
